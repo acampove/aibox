@@ -1,0 +1,12 @@
+[workspace]
+authors = ["Angel Campoverde <angel.campoverde@cern.ch>"]
+channels = ["conda-forge"]
+name = "aibox"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+ripgrep = ">=16.0.0,<17"
+fd-find = ">=10.5.2,<11"
