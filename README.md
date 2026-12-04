@@ -26,3 +26,9 @@ mountpoints:
         ...
 ```
 
+To test the configuration run:
+
+```bash
+aibox -c config.yaml --test
+```
+
