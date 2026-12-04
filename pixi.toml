@@ -7,10 +7,11 @@ version = "0.1.0"
 
 [tasks]
 build-image      = {
-    cmd          = 'podman build -v $PIXI_PROJECT_ROOT:/home/aibox -v /tmp:/home/aibox/.pixi --network=host -t aibox -f Dockerfile .',
+    cmd          = 'podman build --network=host -t aibox -f Dockerfile .',
     description  = 'Builds podman image from dockerfile using development environment packages'}
 
 [dependencies]
-ripgrep = ">=16.0.0,<17"
-fd-find = ">=10.5.2,<11"
-podman  = ">=5.8.3,<6"
+ripgrep         = ">=16.0.0,<17"
+fd-find         = ">=10.5.2,<11"
+podman          = ">=5.8.3,<6"
+pi-coding-agent = ">=1.7.0,<2"
