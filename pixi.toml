@@ -16,3 +16,6 @@ fd-find         = ">=10.5.2,<11"
 podman          = ">=5.8.3,<6"
 pi-coding-agent = ">=1.7.0,<2"
 typer           = ">=0.29.3,<0.30"
+
+[pypi-dependencies]
+aibox = { path = ".", editable = true }
