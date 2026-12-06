@@ -7,5 +7,6 @@ ENV  PATH="$HOME/.pixi/bin:${PATH}"
 
 RUN     pixi config set --global detached-environments /home/env
 WORKDIR /home/aibox
+COPY    . .
 RUN     pixi install --frozen
 CMD     ["pixi", "run", "pi"]
