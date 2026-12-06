@@ -7,6 +7,36 @@
 Wrapper around `pi` and `podman` to offer a containerized environment where
 `pi` will run.
 
+
+## Installation
+
+AIBOX requires [Pixi](https://pixi.sh/latest/)
+
+1. Download the ZIP or TAR.GZ archive from the [latest GitHub release](YOUR_GITHUB_RELEASES_URL).
+2. Extract the archive.
+3. Open a terminal in the extracted project directory.
+4. Install the environment:
+
+```bash
+pixi install
+```
+
+### Running AIBOX
+
+You can run AIBOX directly through Pixi:
+
+```bash
+pixi run aibox --help
+```
+
+Alternatively, activate the environment:
+
+```bash
+pixi shell
+```
+
+Then use the `aibox` command directly.
+
 - To open a shell with pi already running for given environment do:
 
 ```bash
