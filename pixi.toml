@@ -10,8 +10,12 @@ PATH='$PIXI_PROJECT_ROOT/scripts/:$PATH'
 
 [tasks]
 build-image      = {
-    cmd          = 'podman build --network=host -t aibox -f Dockerfile .',
+    cmd          = './scripts/build_image.sh',
     description  = 'Builds podman image from dockerfile using development environment packages'}
+container        = {
+    cmd          = './scripts/run_container.sh',
+    description  = 'Starts container with aibox image'
+}
 
 [dependencies]
 ripgrep         = ">=16.0.0,<17"
