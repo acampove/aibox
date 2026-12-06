@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+cfgdir="$HOME"/.config/aibox/
+
 usage() {
     echo "Usage: $0 [COMMAND|-h] [ARGUMENT]"
     echo
@@ -9,8 +11,6 @@ usage() {
 }
 
 initialize_configs() {
-    local cfgdir="$HOME"/.config/aibox/
-
     if [[ -d $cfgdir ]];then
         return
     fi
@@ -21,6 +21,11 @@ initialize_configs() {
 
 enter_environment() {
     echo "Entering $1"
+    cfg_path="$cfgdir/envs/$1.yaml"
+    if [ ! -f "$cfg_path" ];then
+        echo "Cannot find environment config for $1"
+        exit 1
+    fi
 }
 
 initialize_configs
