@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png" alt="AIBOX logo" width="300">
-</p>
+![AIBOX logo](assets/logo.png)
 
 # AIBOX
 
