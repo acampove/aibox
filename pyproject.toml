@@ -15,4 +15,4 @@ script-files = ['scripts/aibox']
 where = ['src']
 
 [project.scripts]
-aibox-py = 'cli.main:main'
+aibox-py = 'cli.main:run'
