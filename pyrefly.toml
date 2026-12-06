@@ -1,0 +1,9 @@
+project-includes = ["src", "tests"]
+project-excludes = ["**/__pycache__/**", "**/build/**", "*_stubs/**", "*-stubs/**"]
+search-path      = ["src", "."]
+
+[errors]
+not-callable          = true
+unknown-attribute-type= "error"
+unknown-variable-type = "error"
+unknown-argument-type = "error"
