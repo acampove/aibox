@@ -88,19 +88,10 @@ class ContainerConf(BaseModel, Serializable, frozen=True, strict=True, extra='fo
     variables: dict[str,str]
     network  : Network
     # --------------------------------
-    @field_validator('variables')
+    @field_validator('variables', mode = 'after')
     @classmethod
     def validate_variables(cls, value : dict[str,str]) -> dict[str,str]:
-        unpacked = dict()
-        for key, val in value.items():
-            if not val.startswith('$'):
-                unpacked[key] = val
-                continue
-
-            val_strp = val.lstrip('$')
-            variable = os.environ[val_strp]
-
-            unpacked[key] = variable
+        unpacked = { key : os.path.expandvars(val) for key, val in value.items() }
 
         return unpacked
 # --------------------------------
