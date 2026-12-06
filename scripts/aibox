@@ -37,11 +37,11 @@ enter_environment() {
     "${mounts[@]}"      \
     "${vars[@]}"        \
     "${network[@]}"     \
-    localhost/aibox bash
+    localhost/aibox bash -c "pixi run pi"
 }
 
 initialize_configs
-#pixi run build-image
+pixi run build-image
 
 case "$1" in
     enter)
