@@ -2,12 +2,12 @@
 HQM CLI
 '''
 import typer
-from aibox_py import process_conf
+from cli import print_vars
 
 ctx  = {'help_option_names' : ['-h', '--help']}
 main = typer.Typer(help = 'HQM CLI', context_settings=ctx)
 
-main.command(name = 'process_conf')(process_conf)
+main.command(name = 'print_vars')(print_vars)
 # ----------------------
 if __name__ == '__main__':
     main()
