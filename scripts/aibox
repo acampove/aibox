@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+config_path=""
+
+usage() {
+    echo "Usage: $0 [-c CONFIG_PATH] [-h]"
+    echo
+    echo "Options:"
+    echo "  -c PATH    Path to the configuration file"
+    echo "  -h         Show this help message"
+}
+
+parse_opts() {
+    while getopts ":c:h" opt; do
+        case "$opt" in
+            c)
+                config_path="$OPTARG"
+                echo "Using config at: $config_path" >&2
+                ;;
+            h)
+                usage
+                exit 0
+                ;;
+            :)
+                echo "Error: -$OPTARG requires an argument" >&2
+                usage >&2
+                exit 1
+                ;;
+            \?)
+                echo "Error: invalid option -$OPTARG" >&2
+                usage >&2
+                exit 1
+                ;;
+            esac
+    done
+}
+
+parse_opts
+process_conf -p "$config_path"
