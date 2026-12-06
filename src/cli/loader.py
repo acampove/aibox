@@ -33,3 +33,14 @@ def print_mounts(env : str) -> None:
 
     for mount in cfg.mounts:
         print(f'-v {mount}')
+
+def print_network(env : str) -> None:
+    '''
+    Print network name
+
+    Parameters
+    -------------
+    env: Name of environment
+    '''
+    cfg = _load_config(env = env)
+    print(cfg.network)
