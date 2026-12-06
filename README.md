@@ -13,23 +13,15 @@ Wrapper around `pi` and `podman` to offer a containerized environment where
 aibox enter ENVIRONMENT
 ```
 
-the configuration is in `~/.config/aibox/envs.yaml`, which holds:
-
-```yaml
-environments:
-    env_1 : envs/env_1.yaml
-    env_2 : envs/env_2.yaml
-    ...
-```
-
-where each entry holds the configuration for an environment and each environment
-looks like:
+the configuration is in `~/.config/aibox/envs/{name}.yaml`. Where 
+the configuration for an environment looks like:
 
 ```yaml
 mounts:
     - /source/mount:/target/mount:ro # Follows podman syntax
 variables:
     GEMINI_KEY : '$GEMINI'
+network  : host
 ```
 
 here `GEMINI` must exist in the environment before calling `aibox`
