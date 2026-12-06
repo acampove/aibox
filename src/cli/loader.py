@@ -8,7 +8,7 @@ from aibox_py  import ContainerConf
 def _load_config(env : str) -> ContainerConf:
     return ContainerConf.from_package(package = 'aibox_py_data', loc = f'{env}.yaml')
 
-def print_vars(env : str) -> None:
+def add_vars(env : str) -> None:
     '''
     Print environment variable assignments
 
@@ -21,7 +21,7 @@ def print_vars(env : str) -> None:
     for var_name, expr in cfg.variables.items():
         print(f'--env {var_name}={expr}')
 
-def print_mounts(env : str) -> None:
+def add_mounts(env : str) -> None:
     '''
     Print lines with volumes to mount
 
@@ -34,7 +34,7 @@ def print_mounts(env : str) -> None:
     for mount in cfg.mounts:
         print(f'-v {mount}')
 
-def print_network(env : str) -> None:
+def add_network(env : str) -> None:
     '''
     Print network name
 
@@ -43,4 +43,4 @@ def print_network(env : str) -> None:
     env: Name of environment
     '''
     cfg = _load_config(env = env)
-    print(cfg.network)
+    print(f'--network={cfg.network}')
