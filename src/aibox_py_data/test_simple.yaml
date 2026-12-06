@@ -1,5 +1,5 @@
 mounts:
-  - "/tmp/:/home"
+  - "/tmp/:/home/tmp"
   - "/usr/:/tmp/usr"
 variables:
   VAR1 : a

@@ -19,7 +19,8 @@ def add_vars(env : str) -> None:
     cfg = _load_config(env = env)
 
     for var_name, expr in cfg.variables.items():
-        print(f'--env {var_name}={expr}')
+        print('--env')
+        print(f'{var_name}={expr}')
 
 def add_mounts(env : str) -> None:
     '''
@@ -32,7 +33,8 @@ def add_mounts(env : str) -> None:
     cfg = _load_config(env = env)
 
     for mount in cfg.mounts:
-        print(f'-v {mount}')
+        print('-v')
+        print(mount)
 
 def add_network(env : str) -> None:
     '''
@@ -43,4 +45,5 @@ def add_network(env : str) -> None:
     env: Name of environment
     '''
     cfg = _load_config(env = env)
-    print(f'--network={cfg.network}')
+    print('--network')
+    print(cfg.network)
