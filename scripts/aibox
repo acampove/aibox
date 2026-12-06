@@ -26,12 +26,19 @@ enter_environment() {
         echo "Cannot find environment config for $1"
         exit 1
     fi
+
+    podman run -it --rm localhost/aibox
 }
 
 initialize_configs
+pixi run build-image
+
 case "$1" in
     enter)
         enter_environment "$2"
+        ;;
+    -h)
+        usage
         ;;
     *)
         usage
