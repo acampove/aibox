@@ -68,6 +68,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/slirp4netns-1.3.8-h7b13f41_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/yaml-0.2.7-hebe6cf0_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/yazi-26.9.1-h13db1d7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-doc-0.0.7-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -918,6 +919,43 @@ packages:
     - yaml >=0.2.7,<0.3.0a0
   size: 85688
   timestamp: 1795512007714
+- conda: https://conda.anaconda.org/conda-forge/linux-64/yazi-26.9.1-h13db1d7_1.conda
+  sha256: 8c99243330a442b01c2bc77c2bbf9ce87543d3e44527299324d04acdafda7643
+  md5: 62ec82889765942040ecc31e8942c80f
+  depends:
+  - libgcc >=15
+  - __glibc >=2.28,<3.0.a0
+  constrains:
+  - __glibc >=2.17
+  extra_depends:
+    clipboard:
+    - xclip
+    - xsel
+    metadata:
+    - mediainfo
+    - exiftool
+    plugins:
+    - git
+    preview:
+    - file
+    - ffmpeg
+    - imagemagick
+    - poppler
+    - resvg
+    - 7zip
+    - jq
+    - chafa
+    search:
+    - fd-find
+    - ripgrep
+    - fzf
+    - zoxide
+  license: MIT
+  license_family: MIT
+  purls: []
+  run_exports: {}
+  size: 12918964
+  timestamp: 1791220459868
 - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
   sha256: 9be09472e95d66a2785b4cea74e7705b3da1e31202d5fcf6127aaa4d8557eb61
   md5: 8002e3b2017e23ae83c2952332582a29
