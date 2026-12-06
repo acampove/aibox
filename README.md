@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="AIBOX logo" width="300">
+</p>
+
 # AIBOX
 
 Wrapper around `pi` and `podman` to offer a containerized environment where
@@ -25,5 +29,7 @@ looks like:
 mounts:
     - /source/mount:/target/mount:ro # Follows podman syntax
 variables:
-    GEMINI_KEY : '$(read_password GEMINI)' # LHS is env variable, RHS is command or string that sets password
+    GEMINI_KEY : '$GEMINI'
 ```
+
+here `GEMINI` must exist in the environment before calling `aibox`
