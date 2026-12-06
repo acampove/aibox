@@ -29,7 +29,8 @@ enter_environment() {
         exit 1
     fi
 
-    podman run -it -v "$PIXI_PROJECT_ROOT:/home/aibox" --rm localhost/aibox
+    podman run -it --rm \
+    localhost/aibox bash -c "pixi run pi"
 }
 
 initialize_configs

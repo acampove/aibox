@@ -6,5 +6,6 @@ RUN  curl -fsSL https://pixi.sh/install.sh | PIXI_VERSION=v0.83.0 sh
 ENV  PATH="$HOME/.pixi/bin:${PATH}"
 
 WORKDIR /home/aibox
-COPY    . .
-RUN     pixi install --frozen
+COPY pixi.toml pixi.lock .
+COPY . .
+RUN pixi run pip install .
