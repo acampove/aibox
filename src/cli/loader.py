@@ -1,12 +1,18 @@
 '''
 Module with code used to load config and provide information
 '''
+import os
+
+from pathlib   import Path
 from functools import cache
 from aibox_py  import ContainerConf
 
 @cache
 def _load_config(env : str) -> ContainerConf:
-    return ContainerConf.from_package(package = 'aibox_py_data', loc = f'{env}.yaml')
+    home = os.environ['HOME']
+    path = Path(home) / f'.config/aibox/envs/{env}.yaml'
+
+    return ContainerConf.from_yaml(path = path)
 
 def add_vars(env : str) -> None:
     '''
