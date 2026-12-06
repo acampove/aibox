@@ -19,7 +19,7 @@ jobs:
         run: podman build -t aibox-ci -f Dockerfile .
 
       - name: Lint
-        run: podman run --rm aibox-ci bash -c "ruff check ."
+        run: podman run --rm aibox-ci bash -c "pixi run ruff check ."
 
       - name: Test
-        run: podman run --rm aibox-ci bash -c "pytest"
+        run: podman run --rm aibox-ci bash -c "pixi run pytest"

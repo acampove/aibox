@@ -1,10 +1,5 @@
 exclude = [
-"src/*stubs",
-'src/rx_q2',
-'src/rx_web',
-'src/post_ap',
-'src/ecal_calibration',
-'src/rx_orchestration']
+".pixi"]
 
 [lint]
 extend-safe-fixes = ["W291", "W293"]
