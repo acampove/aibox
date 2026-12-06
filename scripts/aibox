@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -eu
+
 cfgdir="$HOME"/.config/aibox/
 
 usage() {
@@ -27,7 +29,7 @@ enter_environment() {
         exit 1
     fi
 
-    podman run -it --rm localhost/aibox
+    podman run -it -v "$PIXI_PROJECT_ROOT:/home/aibox" --rm localhost/aibox
 }
 
 initialize_configs
