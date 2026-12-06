@@ -8,4 +8,5 @@ ENV  PATH="$HOME/.pixi/bin:${PATH}"
 WORKDIR /home/aibox
 COPY pixi.toml pixi.lock .
 COPY . .
-RUN pixi run pip install .
+ENV  COLORTERM=truecolor
+RUN  pixi run pip install .
