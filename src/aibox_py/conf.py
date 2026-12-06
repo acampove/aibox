@@ -1,6 +1,9 @@
 '''
 Module holding configuration classes for AIBOX
 '''
+import yaml
+import json
+
 from importlib.resources import files
 from pydantic            import BaseModel
 from enum                import StrEnum, auto
@@ -34,9 +37,11 @@ class Serializable:
         --------------
         Config object
         '''
-        cpath = files(package).joinpath(loc)
-        cpath = Path(str(cpath))
-        string= cpath.read_text()
+        cpath      = files(package).joinpath(loc)
+        cpath      = Path(str(cpath))
+        yaml_string= cpath.read_text()
+        data       = yaml.safe_load(yaml_string)
+        string     = json.dumps(data)
 
         return cls.model_validate_json(json_data = string)
     # ---------------------------
