@@ -24,6 +24,8 @@ podman          = ">=5.8.3,<6"
 pi-coding-agent = ">=1.7.0,<2"
 typer           = ">=0.29.3,<0.30"
 pydantic        = ">=2.14.4,<3"
+pytest          = ">=9.2.0,<10"
+pyyaml          = ">=6.0.3,<7"
 
 [pypi-dependencies]
 aibox_py = { path = ".", editable = true }
