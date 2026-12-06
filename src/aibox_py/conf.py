@@ -37,9 +37,14 @@ class Serializable:
         --------------
         Config object
         '''
-        cpath      = files(package).joinpath(loc)
-        cpath      = Path(str(cpath))
-        yaml_string= cpath.read_text()
+        cpath = files(package).joinpath(loc)
+        cpath = Path(str(cpath))
+
+        return cls.from_yaml(path = cpath)
+    # ---------------------------
+    @classmethod
+    def from_yaml(cls : type[TSerializable], path : Path) -> TSerializable:
+        yaml_string= path.read_text()
         data       = yaml.safe_load(yaml_string)
         string     = json.dumps(data)
 
