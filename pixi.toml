@@ -18,4 +18,4 @@ pi-coding-agent = ">=1.7.0,<2"
 typer           = ">=0.29.3,<0.30"
 
 [pypi-dependencies]
-aibox = { path = ".", editable = true }
+aibox_py = { path = ".", editable = true }

@@ -1084,4 +1084,4 @@ packages:
   size: 119208
   timestamp: 1792758382821
 - pypi: ./
-  name: aibox
+  name: aibox-py

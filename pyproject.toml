@@ -3,9 +3,9 @@ requires      = ['setuptools>=61']
 build-backend = 'setuptools.build_meta'
 
 [project]
-name         = 'aibox'
+name         = 'aibox_py'
 version      = '0.0.1'
-description  = ''
+description  = 'Python library providing functionality to aibox'
 
 [tool.setuptools]
 package-dir  = {'' = 'src'}
@@ -15,4 +15,4 @@ script-files = ['scripts/aibox']
 where = ['src']
 
 [project.scripts]
-hqm = 'aibox.cli.main:main'
+aibox-py = 'cli.main:main'
