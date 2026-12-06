@@ -1,22 +1,23 @@
 '''
 Module holding configuration classes for AIBOX
 '''
+import os
 import yaml
 import json
 
 from importlib.resources import files
-from pydantic            import BaseModel
+from pydantic            import BaseModel, field_validator
 from enum                import StrEnum, auto
 from pathlib             import Path
 from typing              import TypeVar, Protocol, Self
 
+# --------------------------------
 class SerializableProtocol(Protocol):
     def model_dump_json(self, *, indent: int) -> str: ...
     @classmethod
     def model_validate_json(cls, *, json_data : str) -> Self: ...
-
+# --------------------------------
 TSerializable = TypeVar('TSerializable', bound=SerializableProtocol)
-
 class Serializable:
     '''
     Implements:
@@ -75,10 +76,10 @@ class Serializable:
 
         string = self.model_dump_json(indent = 2)
         path.write_text(string)
-
+# --------------------------------
 class Network(StrEnum):
     host = auto()
-
+# --------------------------------
 class ContainerConf(BaseModel, Serializable, frozen=True, strict=True, extra='forbid'):
     '''
     Config class meant to represent aibox environments
@@ -86,3 +87,20 @@ class ContainerConf(BaseModel, Serializable, frozen=True, strict=True, extra='fo
     mounts   : list[str]
     variables: dict[str,str]
     network  : Network
+    # --------------------------------
+    @field_validator('variables')
+    @classmethod
+    def validate_variables(cls, value : dict[str,str]) -> dict[str,str]:
+        unpacked = dict()
+        for key, val in value.items():
+            if not val.startswith('$'):
+                unpacked[key] = val
+                continue
+
+            val_strp = val.lstrip('$')
+            variable = os.environ[val_strp]
+
+            unpacked[key] = variable
+
+        return unpacked
+# --------------------------------
