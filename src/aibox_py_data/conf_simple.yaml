@@ -1,0 +1,7 @@
+mounts:
+  - "/tmp/:/home"
+  - "/usr/:/tmp/usr"
+variables:
+  VAR1 : a
+  VAR2 : b
+network: host

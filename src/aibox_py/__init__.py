@@ -1,1 +1,3 @@
-from .conf import process_conf
+from .conf import ContainerConf
+
+__all__ = ['ContainerConf']
