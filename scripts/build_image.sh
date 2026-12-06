@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
 project=aibox
-tmpdir=/tmp/aibox/pixi
-mkdir -p $tmpdir
 
 podman build \
     --env http_proxy=http://127.0.0.1:8081 --env https_proxy=http://127.0.0.1:8081\
