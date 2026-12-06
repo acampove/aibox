@@ -1,39 +1,35 @@
 #!/usr/bin/env bash
 
-config_path=""
-
 usage() {
-    echo "Usage: $0 [-c CONFIG_PATH] [-h]"
+    echo "Usage: $0 [COMMAND|-h] [ARGUMENT]"
     echo
     echo "Options:"
-    echo "  -c PATH    Path to the configuration file"
+    echo "  enter      Enter container environment"
     echo "  -h         Show this help message"
 }
 
-parse_opts() {
-    while getopts ":c:h" opt; do
-        case "$opt" in
-            c)
-                config_path="$OPTARG"
-                echo "Using config at: $config_path" >&2
-                ;;
-            h)
-                usage
-                exit 0
-                ;;
-            :)
-                echo "Error: -$OPTARG requires an argument" >&2
-                usage >&2
-                exit 1
-                ;;
-            \?)
-                echo "Error: invalid option -$OPTARG" >&2
-                usage >&2
-                exit 1
-                ;;
-            esac
-    done
+initialize_configs() {
+    local cfgdir="$HOME"/.config/aibox/
+
+    if [[ -d $cfgdir ]];then
+        return
+    fi
+
+    mkdir -p "$cfgdir"
+    echo "Initializing configs at $cfgdir"
 }
 
-parse_opts
-process_conf -p "$config_path"
+enter_environment() {
+    echo "Entering $1"
+}
+
+initialize_configs
+case "$1" in
+    enter)
+        enter_environment "$2"
+        ;;
+    *)
+        usage
+        exit 1
+        ;;
+esac

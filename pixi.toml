@@ -5,6 +5,9 @@ name = "aibox"
 platforms = ["linux-64"]
 version = "0.1.0"
 
+[activation.env]
+PATH='$PIXI_PROJECT_ROOT/scripts/:$PATH'
+
 [tasks]
 build-image      = {
     cmd          = 'podman build --network=host -t aibox -f Dockerfile .',
@@ -16,6 +19,7 @@ fd-find         = ">=10.5.2,<11"
 podman          = ">=5.8.3,<6"
 pi-coding-agent = ">=1.7.0,<2"
 typer           = ">=0.29.3,<0.30"
+pydantic        = ">=2.14.4,<3"
 
 [pypi-dependencies]
 aibox_py = { path = ".", editable = true }

@@ -23,7 +23,7 @@ looks like:
 
 ```yaml
 mounts:
-    /source/mount:/target/mount:ro # Follows podman syntax
+    - /source/mount:/target/mount:ro # Follows podman syntax
 variables:
     GEMINI_KEY : '$(read_password GEMINI)' # LHS is env variable, RHS is command or string that sets password
 ```
