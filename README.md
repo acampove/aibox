@@ -3,32 +3,27 @@
 Wrapper around `pi` and `podman` to offer a containerized environment where
 `pi` will run.
 
-- To open a shell with pi already running:
+- To open a shell with pi already running for given environment do:
 
 ```bash
-aibox
+aibox enter ENVIRONMENT
 ```
 
-- To override the default configuration:
-
-```bash
-aibox -c config.yaml
-```
-
-The configuration will allow the following structure:
+the configuration is in `~/.config/aibox/envs.yaml`, which holds:
 
 ```yaml
-mountpoints:
-    label-of-first-mount:
-        path       : /path/to/directory
-        permissions: read
-    label-of-second-mount:
-        ...
+environments:
+    env_1 : envs/env_1.yaml
+    env_2 : envs/env_2.yaml
+    ...
 ```
 
-To test the configuration run:
+where each entry holds the configuration for an environment and each environment
+looks like:
 
-```bash
-aibox -c config.yaml --test
+```yaml
+mounts:
+    /source/mount:/target/mount:ro # Follows podman syntax
+variables:
+    GEMINI_KEY : '$(read_password GEMINI)' # LHS is env variable, RHS is command or string that sets password
 ```
-
