@@ -55,3 +55,7 @@ network  : host
 ```
 
 here `GEMINI` must exist in the environment before calling `aibox`
+
+## TODO:
+
+- Base image needs to become a setting, at the moment it uses a python 3.13 image.
