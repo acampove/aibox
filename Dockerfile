@@ -1,10 +1,10 @@
 FROM quay.io/fedora/python-313:313 AS base
 USER 0
-RUN  mkdir -p /home
+RUN  mkdir -p /home/aibox
 ENV  HOME=/home
 RUN  curl -fsSL https://pixi.sh/install.sh | sh
 ENV  PATH="$HOME/.pixi/bin:${PATH}"
-WORKDIR /home
+WORKDIR /home/aibox
 
 FROM base AS aibox-dev
 RUN  pixi global install yazi
