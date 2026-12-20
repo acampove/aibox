@@ -3,6 +3,7 @@
 set -eu
 
 cfgdir="$HOME"/.config/aibox/
+project=aibox
 
 usage() {
     echo "Usage: $0 [COMMAND|-h] [ARGUMENT]"
@@ -29,9 +30,9 @@ enter_environment() {
         exit 1
     fi
 
-    mapfile -t mounts  < <(aibox-py add_mounts  "$1")
-    mapfile -t vars    < <(aibox-py add_vars    "$1")
-    mapfile -t network < <(aibox-py add_network "$1")
+    mapfile -t mounts  < <(aibox add_mounts  "$1")
+    mapfile -t vars    < <(aibox add_vars    "$1")
+    mapfile -t network < <(aibox add_network "$1")
 
     podman run -it --rm \
     "${mounts[@]}"      \
@@ -41,7 +42,10 @@ enter_environment() {
 }
 
 initialize_configs
-pixi run build-image
+
+if ! podman image exists "$project"; then
+    pixi run build-image
+fi
 
 case "$1" in
     enter)
