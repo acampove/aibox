@@ -7,7 +7,9 @@ ENV  PATH="$HOME/.pixi/bin:${PATH}"
 WORKDIR /home/aibox
 
 FROM base AS aibox-dev
-RUN  pixi global install yazi
+RUN  pixi config set --global detached-environments /home/env
+COPY pyproject.toml pixi.lock .
+RUN  pixi install --frozen -e agent
 ENV  COLORTERM=truecolor
 
 FROM base AS aibox-cicd
