@@ -23,7 +23,9 @@ def has_container [container_name: string]: nothing -> bool {
 }
 
 def has_image [project: string]: nothing -> bool {
+    let image        = $"($project)-agent"
     let image_exists = (do { podman image exists $image } | complete)
+
     if $image_exists.exit_code == 0 {
         return true
     }
@@ -48,7 +50,7 @@ def print_envs [conf_dir : string] {
 }
 
 def enter_environment [project: string, container_name: string] {
-    let images=$"($project)-agent"
+    let image = $"($project)-agent"
     build_image $image
 
     let cfg_path = $"($cfgdir)/envs/($project).yaml"
@@ -113,7 +115,7 @@ def main [] {}
 def "main list" [] {
     get_projects | each {|project|
         {
-            environment  : $project
+            project      : $project
             has_container: (has_image $project)
         }
     }
@@ -134,10 +136,10 @@ def "main build" [project: string] {
     build_image $image
 }
 
-# Remove containers associated to image.
+# Remove containers associated to project.
 def "main clear" [
-    image: string # image name
+    project: string # image name
 ] {
-    validate_env     $image
-    clear_containers $image
+    validate_env     $project
+    clear_containers $project
 }
