@@ -33,12 +33,72 @@ def enter_environment [envname: string] {
     let vars    = (aibox_cli add_vars    $envname | lines)
     let network = (aibox_cli add_network $envname | lines)
 
-    podman run -it --rm ...$mounts ...$vars ...$network localhost/aibox bash -c "pixi run pi"
+    let container_exists = (do { podman container exists $envname } | complete)
+    if $container_exists.exit_code == 0 {
+        print $"Container for ($envname) found, restarting it"
+        podman start $envname
+        podman exec -it $envname bash
+
+    } else {
+        print $"Container for ($envname) not found, creating it"
+        podman run -it --name $envname ...$mounts ...$vars ...$network localhost/aibox bash
+    }
 }
 
-def build_image [] {
-    let result = (do { podman image exists aibox } | complete)
-    if $result.exit_code == 0 {
+def clear_environment [envname: string] {
+    let container_exists = (do { podman container exists $envname } | complete)
+
+    if $container_exists.exit_code == 0 {
+        print $"Removing container for ($envname)"
+        podman container stop $envname
+        podman container rm $envname
+    } else {
+        print $"Container for ($envname) not found"
+    }
+}
+
+def get_envs []: nothing -> list<string> {
+    mut stems = []
+    for path in (glob $"($cfgdir)/envs/*.yaml") {
+        let name = ($path | path basename)
+        let stem = ($path | path parse | get stem)
+        $stems   = ($stems | append $stem)
+    }
+
+    return $stems
+}
+
+def validate_env [environment: string] {
+    let envs = get_envs
+    if $environment in $envs {
+        return
+    }
+
+    get_envs | print
+    print -e $"Cannot find environment ($environment)"
+    exit 1
+}
+
+# Manage containerized development environments.
+def main [] {}
+
+# List environments.
+def "main list" [] {
+    get_envs | print
+}
+
+# Enter an environment.
+def "main enter" [
+    environment: string # Environment name
+] {
+    validate_env $environment
+    enter_environment $environment
+}
+
+# Build an image.
+def "main build" [] {
+    let image_exists = (do { podman image exists aibox } | complete)
+    if $image_exists.exit_code == 0 {
         print "Image aibox already found"
         return
     }
@@ -47,15 +107,10 @@ def build_image [] {
     podman build --network=host --tag aibox -f Dockerfile .
 }
 
-# Manage containerized development environments.
-#
-# Enter or build a development environment.
-def main [
-    command    : string # Command to execute (enter, build)
+# Remove an environment.
+def "main clear" [
     environment: string # Environment name
 ] {
-    match $command {
-        enter => { enter_environment $environment }
-        _     => { error make { msg: $"Unknown command: ($command)" } }
-    }
+    validate_env $environment
+    clear_environment $environment
 }
