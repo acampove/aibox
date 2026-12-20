@@ -52,6 +52,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/netavark-2.1.0-h56ee3b3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-26.13.1-hcdbb10b_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/nushell-0.118.0-h2db10af_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/oniguruma-6.9.10-hebe6cf0_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda
@@ -681,6 +682,21 @@ packages:
     - nodejs >=26.13.1,<27.0a0
   size: 20660106
   timestamp: 1795876956840
+- conda: https://conda.anaconda.org/conda-forge/linux-64/nushell-0.118.0-h2db10af_0.conda
+  sha256: 16eaa0b344616925a919f589f745129c00e64fb439e97c854413bd00f6859ac9
+  md5: 55d628d9636642c371cb405982b15b4e
+  depends:
+  - libstdcxx >=15
+  - libgcc >=15
+  - __glibc >=2.17,<3.0.a0
+  - openssl >=3.5.10,<4.0a0
+  - libzlib >=1.3.2,<2.0a0
+  constrains:
+  - __glibc >=2.17
+  license: MIT
+  run_exports: {}
+  size: 70024660
+  timestamp: 1797724466227
 - conda: https://conda.anaconda.org/conda-forge/linux-64/oniguruma-6.9.10-hebe6cf0_1.conda
   sha256: 098de630b10d3276d52b075360fa8492574ac3f60ff098a8f32cc1738274f1dd
   md5: d0d628a0259bb9cbcd73f792b0b61387
