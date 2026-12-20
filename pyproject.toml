@@ -25,16 +25,6 @@ platforms = ["linux-64"]
 [tool.pixi.activation.env]
 PATH = "$PIXI_PROJECT_ROOT/scripts/:$PATH"
 
-[tool.pixi.tasks]
-build-image = {
-    cmd = "./scripts/build_image.sh",
-    description = "Builds podman image from dockerfile using development environment packages",
-}
-container = {
-    cmd = "./scripts/run_container.sh",
-    description = "Starts container with aibox image",
-}
-
 [tool.pixi.pypi-dependencies]
 aibox = { path = ".", editable = true }
 
