@@ -3,7 +3,6 @@
 set -eu
 
 cfgdir="$HOME"/.config/aibox/
-project=aibox
 
 usage() {
     echo "Usage: $0 [COMMAND|-h] [ARGUMENT]"
@@ -42,10 +41,7 @@ enter_environment() {
 }
 
 initialize_configs
-
-if ! podman image exists "$project"; then
-    pixi run build-image
-fi
+pixi run build-image
 
 case "$1" in
     enter)
