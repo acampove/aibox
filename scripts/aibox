@@ -1,57 +1,49 @@
-#!/usr/bin/env bash
+#!/usr/bin/env nu
 
-set -eu
+let cfgdir = $"($env.HOME)/.config/aibox"
 
-cfgdir="$HOME"/.config/aibox/
-
-usage() {
-    echo "Usage: $0 [COMMAND|-h] [ARGUMENT]"
-    echo
-    echo "Options:"
-    echo "  enter      Enter container environment"
-    echo "  -h         Show this help message"
-}
-
-initialize_configs() {
-    if [[ -d $cfgdir ]];then
+def initialize_configs [] {
+    if ($cfgdir | path exists) {
         return
-    fi
+    }
 
-    mkdir -p "$cfgdir"
-    echo "Initializing configs at $cfgdir"
+    mkdir $cfgdir
+    print $"Initializing configs at ($cfgdir)"
 }
 
-enter_environment() {
-    echo "Entering $1"
-    cfg_path="$cfgdir/envs/$1.yaml"
-    if [ ! -f "$cfg_path" ];then
-        echo "Cannot find environment config for $1"
-        exit 1
-    fi
-
-    mapfile -t mounts  < <(aibox add_mounts  "$1")
-    mapfile -t vars    < <(aibox add_vars    "$1")
-    mapfile -t network < <(aibox add_network "$1")
-
-    podman run -it --rm \
-    "${mounts[@]}"      \
-    "${vars[@]}"        \
-    "${network[@]}"     \
-    localhost/aibox bash -c "pixi run pi"
+def print_envs [envs_dir : string] {
+    print "--------------"
+    print $"Found configs in ($envs_dir):"
+    ls $envs_dir | print
+    print "--------------"
 }
 
-initialize_configs
-pixi run build-image
+def enter_environment [envname: string] {
+    print $"Entering ($envname)"
 
-case "$1" in
-    enter)
-        enter_environment "$2"
-        ;;
-    -h)
-        usage
-        ;;
-    *)
-        usage
-        exit 1
-        ;;
-esac
+    let cfg_path = $"($cfgdir)/envs/($envname).yaml"
+
+    if not ($cfg_path | path exists) {
+        print_envs $"($cfgdir)/envs"
+        error make { msg: $"Cannot find environment config for ($envname)" }
+    }
+
+    let mounts  = (aibox_cli add_mounts  $envname | lines)
+    let vars    = (aibox_cli add_vars    $envname | lines)
+    let network = (aibox_cli add_network $envname | lines)
+
+    podman run -it --rm ...$mounts ...$vars ...$network localhost/aibox bash -c "pixi run pi"
+}
+
+# Manage containerized development environments.
+#
+# Enter or build a development environment.
+def main [
+    command    : string # Command to execute (enter, build)
+    environment: string # Environment name
+] {
+    match $command {
+        enter => { enter_environment $environment }
+        _     => { error make { msg: $"Unknown command: ($command)" } }
+    }
+}
