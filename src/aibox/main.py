@@ -3,9 +3,9 @@ AIBOX CLI
 '''
 import typer
 
-from cli import add_mounts
-from cli import add_vars
-from cli import add_network
+from .loader import add_mounts
+from .loader import add_vars
+from .loader import add_network
 
 ctx  = {'help_option_names' : ['-h', '--help']}
 main = typer.Typer(help = 'AIBOX CLI', context_settings=ctx)
