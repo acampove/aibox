@@ -6,4 +6,5 @@ RUN  curl -fsSL https://pixi.sh/install.sh | sh
 ENV  PATH="$HOME/.pixi/bin:${PATH}"
 
 WORKDIR /home
+RUN  pixi global install yazi
 ENV  COLORTERM=truecolor
