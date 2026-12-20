@@ -1,4 +1,5 @@
-exclude = [".pixi", ".cache"]
+exclude = [
+".pixi"]
 
 [lint]
 extend-safe-fixes = ["W291", "W293"]
