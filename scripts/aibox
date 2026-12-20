@@ -19,6 +19,7 @@ def print_envs [envs_dir : string] {
 }
 
 def enter_environment [envname: string] {
+    build_image
     print $"Entering ($envname)"
 
     let cfg_path = $"($cfgdir)/envs/($envname).yaml"
@@ -33,6 +34,17 @@ def enter_environment [envname: string] {
     let network = (aibox_cli add_network $envname | lines)
 
     podman run -it --rm ...$mounts ...$vars ...$network localhost/aibox bash -c "pixi run pi"
+}
+
+def build_image [] {
+    let result = (do { podman image exists aibox } | complete)
+    if $result.exit_code == 0 {
+        print "Image aibox already found"
+        return
+    }
+
+    print "Building aibox image"
+    podman build --network=host --tag aibox -f Dockerfile .
 }
 
 # Manage containerized development environments.
