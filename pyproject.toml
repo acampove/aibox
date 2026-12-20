@@ -11,14 +11,11 @@ authors = [
 ]
 
 [project.scripts]
-aibox-py = "aibox.main:run"
+aibox_cli = "aibox.main:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
 script-files = ["scripts/aibox"]
-
-[tool.setuptools.packages.find]
-where = ["src"]
 
 [tool.pixi.workspace]
 name = "aibox"
@@ -37,6 +34,9 @@ container = {
     cmd = "./scripts/run_container.sh",
     description = "Starts container with aibox image",
 }
+
+[tool.pixi.pypi-dependencies]
+aibox = { path = ".", editable = true }
 
 [tool.pixi.dependencies]
 ripgrep = ">=16.0.0,<17"
