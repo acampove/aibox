@@ -15,7 +15,7 @@ AIBOX requires [Pixi](https://pixi.sh/latest/)
 1. Download the ZIP or TAR.GZ archive from the [latest GitHub release](YOUR_GITHUB_RELEASES_URL).
 2. Extract the archive.
 3. Open a terminal in the extracted project directory.
-4. Install the environment:
+4. Install the package:
 
 ```bash
 pixi install
