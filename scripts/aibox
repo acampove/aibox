@@ -2,10 +2,9 @@
 
 let cfgdir = $"($env.HOME)/.config/aibox"
 
-def build_image [image:string] {
-    let image_exists = (do { podman image exists $image} | complete)
-    if $image_exists.exit_code == 0 {
-        print $"Image ($image) already found"
+# Builds image
+def build_image [image:string, force:bool] {
+    if $force == false {
         return
     }
 
@@ -62,7 +61,7 @@ def print_envs [conf_dir : string] {
 
 def enter_environment [project: string, container_name: string] {
     let image = $"($project)-agent"
-    build_image $image
+    build_image $image false
 
     let cfg_path = $"($cfgdir)/envs/($project).yaml"
 
@@ -120,7 +119,9 @@ def validate_env [project: string] {
 }
 
 # Manage containerized development environments.
-def main [] {}
+def main [] {
+    print "Arguments needed"
+}
 
 # List images.
 def "main list" [] {
@@ -144,7 +145,7 @@ def "main enter" [
 # Build an image.
 def "main build" [project: string] {
     let image = $"($project)-agent"
-    build_image $image
+    build_image $image true
 }
 
 # Remove containers associated to project.
