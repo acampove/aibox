@@ -2,6 +2,26 @@
 
 let cfgdir = $"($env.HOME)/.config/aibox"
 
+def build_image [] {
+    let image_exists = (do { podman image exists aibox } | complete)
+    if $image_exists.exit_code == 0 {
+        print "Image aibox already found"
+        return
+    }
+
+    print "Building aibox image"
+    podman build --network=host --tag aibox -f Dockerfile .
+}
+
+def has_container [envname: string]: nothing -> bool {
+    let container_exists = (do { podman container exists $envname } | complete)
+    if $container_exists.exit_code == 0 {
+        return true
+    }
+
+    return false
+}
+
 def initialize_configs [] {
     if ($cfgdir | path exists) {
         return
@@ -20,8 +40,6 @@ def print_envs [envs_dir : string] {
 
 def enter_environment [envname: string] {
     build_image
-    print $"Entering ($envname)"
-
     let cfg_path = $"($cfgdir)/envs/($envname).yaml"
 
     if not ($cfg_path | path exists) {
@@ -33,8 +51,7 @@ def enter_environment [envname: string] {
     let vars    = (aibox_cli add_vars    $envname | lines)
     let network = (aibox_cli add_network $envname | lines)
 
-    let container_exists = (do { podman container exists $envname } | complete)
-    if $container_exists.exit_code == 0 {
+    if (has_container envname) {
         print $"Container for ($envname) found, restarting it"
         podman start $envname
         podman exec -it $envname bash
@@ -84,7 +101,12 @@ def main [] {}
 
 # List environments.
 def "main list" [] {
-    get_envs | print
+    get_envs | each {|envname|
+        {
+            environment: $envname
+            has_container: (has_container $envname)
+        }
+    }
 }
 
 # Enter an environment.
@@ -97,14 +119,7 @@ def "main enter" [
 
 # Build an image.
 def "main build" [] {
-    let image_exists = (do { podman image exists aibox } | complete)
-    if $image_exists.exit_code == 0 {
-        print "Image aibox already found"
-        return
-    }
-
-    print "Building aibox image"
-    podman build --network=host --tag aibox -f Dockerfile .
+    build_image
 }
 
 # Remove an environment.
