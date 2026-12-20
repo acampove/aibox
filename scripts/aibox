@@ -13,13 +13,24 @@ def build_image [image:string] {
     podman build --network=host --target=aibox-dev --tag $image -f Dockerfile .
 }
 
-def has_container [container_name: string]: nothing -> bool {
-    let container_exists = (do { podman container exists $container_name } | complete)
-    if $container_exists.exit_code == 0 {
+def container_exists [container_name: string] {
+    let exists = (do { podman container exists $container_name } | complete)
+    if $exists.exit_code == 0 {
         return true
     }
 
     return false
+}
+
+# Check if an image has containers associated
+def has_container [project: string]: nothing -> bool {
+    let image      = $"($project)-agent"
+    let containers = (podman ps -aq --filter $"ancestor=($image)" | lines)
+    if ($containers | is-empty) {
+        return false
+    }
+
+    return true
 }
 
 def has_image [project: string]: nothing -> bool {
@@ -64,7 +75,7 @@ def enter_environment [project: string, container_name: string] {
     let vars    = (aibox_cli add_vars    $project | lines)
     let network = (aibox_cli add_network $project | lines)
 
-    if (has_container $container_name) {
+    if (container_exists $container_name) {
         print $"Container for ($container_name) found, restarting it"
         podman start $container_name
         podman exec -it $container_name bash
@@ -89,8 +100,8 @@ def clear_containers [image: string] {
 def get_projects []: nothing -> list<string> {
     mut stems = []
     for path in (glob $"($cfgdir)/envs/*.yaml") {
-        let name = ($path | path basename)
-        let stem = ($path | path parse | get stem)
+        let name = ($path  | path basename)
+        let stem = ($path  | path parse | get stem)
         $stems   = ($stems | append $stem)
     }
 
