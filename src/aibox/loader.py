@@ -5,7 +5,7 @@ import os
 
 from pathlib   import Path
 from functools import cache
-from aibox_py  import ContainerConf
+from aibox     import ContainerConf
 
 @cache
 def _load_config(env : str) -> ContainerConf:
