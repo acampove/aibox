@@ -16,10 +16,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y podman
 
       - name: Build image
-        run: podman build -t aibox-ci -f Dockerfile .
+        run: podman build --target=aibox-cicd --tag aibox-cicd -f Dockerfile .
 
       - name: Lint
-        run: podman run --rm aibox-ci bash -c "pixi run ruff check ."
+        run: podman run --rm aibox-cicd bash -c "pixi run ruff check ."
 
       - name: Test
-        run: podman run --rm aibox-ci bash -c "pixi run pytest"
+        run: podman run --rm aibox-cicd bash -c "pixi run pytest"
