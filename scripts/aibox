@@ -1,16 +1,18 @@
 #!/usr/bin/env nu
 
-let cfgdir = $"($env.HOME)/.config/aibox"
+let project= "aibox"
+let cfgdir = $"($env.HOME)/.config/($project)"
+let image  = $"($project)-dev"
 
 def build_image [] {
-    let image_exists = (do { podman image exists aibox } | complete)
+    let image_exists = (do { podman image exists $image } | complete)
     if $image_exists.exit_code == 0 {
-        print "Image aibox already found"
+        print $"Image ($image) already found"
         return
     }
 
-    print "Building aibox image"
-    podman build --network=host --tag aibox -f Dockerfile .
+    print $"Building ($image) image"
+    podman build --network=host --target=$image --tag $image -f Dockerfile .
 }
 
 def has_container [envname: string]: nothing -> bool {
@@ -58,7 +60,7 @@ def enter_environment [envname: string] {
 
     } else {
         print $"Container for ($envname) not found, creating it"
-        podman run -it --name $envname ...$mounts ...$vars ...$network localhost/aibox bash
+        podman run -it --name $envname ...$mounts ...$vars ...$network localhost/($image) bash
     }
 }
 
