@@ -60,9 +60,9 @@ def enter_environment [project: string, container_name: string] {
         error make { msg: $"Cannot find environment config for ($container_name)" }
     }
 
-    let mounts  = (aibox_cli add_mounts  $container_name | lines)
-    let vars    = (aibox_cli add_vars    $container_name | lines)
-    let network = (aibox_cli add_network $container_name | lines)
+    let mounts  = (aibox_cli add_mounts  $project | lines)
+    let vars    = (aibox_cli add_vars    $project | lines)
+    let network = (aibox_cli add_network $project | lines)
 
     if (has_container $container_name) {
         print $"Container for ($container_name) found, restarting it"
@@ -116,7 +116,7 @@ def "main list" [] {
     get_projects | each {|project|
         {
             project      : $project
-            has_container: (has_image $project)
+            has_container: (has_container $project)
         }
     }
 }
